@@ -56,3 +56,7 @@ If SQS is set as the trigger for a lambda, internally AWS will have lambda poll 
 Once all of the data has been collected, we store it in Dynamo in a more convenient format which also effectively caches it. When we serve data to the front end, this is where it comes from. Consider that players don't need accurate data down to the second. Up to the hour or even day is probably fine. We can pretty safely impose a **restriction of crawls per player per day** as well.
 
 Dynamo will save a metadata type field that describes the when the crawler last ran, and the current status of the crawl. We can use this to help us impose that restriction.
+
+### Configuration and monitoring.
+
+All of these concurrency restrictions should be configurable, so we can monitor performance and adjust as needed.
