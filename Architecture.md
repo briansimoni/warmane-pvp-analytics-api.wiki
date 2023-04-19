@@ -1,4 +1,3 @@
-# Architecture
 ![warmane-analytics-architecture](https://user-images.githubusercontent.com/11894935/232941623-847e106a-0b8f-44c4-b768-47322c532633.png)
 
 ## Crawler Concurrency
