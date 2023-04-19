@@ -48,6 +48,6 @@ So now that we're down to 32 max concurrent requests to warmane, we still have o
 * "Try again later"
 * "This player has been queued for data collection. Try again in a few minutes"
 
-The best answer is C. And ideally when they try again in a few minutes, there is almost no wait because we're already done the job. SQS is a way to solve this problem.
+The best answer is C. And ideally when they try again in a few minutes, there is almost no wait because we've already done the job. SQS is a way to solve this problem.
 
 If SQS is set as the trigger for a lambda, internally AWS will have lambda poll for jobs in the queue and execute them as they come in. If for some reason the lambda execution (crawler in this case) fails, it will put the job back on the queue to try again
