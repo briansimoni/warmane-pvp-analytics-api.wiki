@@ -52,7 +52,7 @@ The best answer is C. And ideally when they try again in a few minutes, there is
 
 If SQS is set as the trigger for a lambda, internally AWS will have lambda poll for jobs in the queue and execute them as they come in. If for some reason the lambda execution (crawler in this case) fails, it will put the job back on the queue to try again
 
-### Dynamo Crawls per player restriction
+### Dynamo and Crawls per player restriction
 Once all of the data has been collected, we store it in Dynamo in a more convenient format which also effectively caches it. When we serve data to the front end, this is where it comes from. Consider that players don't need accurate data down to the second. Up to the hour or even day is probably fine. We can pretty safely impose a **restriction of crawls per player per day** as well.
 
 Dynamo will save a metadata type field that describes the when the crawler last ran, and the current status of the crawl. We can use this to help us impose that restriction.
