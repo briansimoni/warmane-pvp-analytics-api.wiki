@@ -41,7 +41,7 @@ Even with the code restrictions, although the risks are smaller we still have th
 
 If we set the Lambda account reserved concurrency to `1` on the crawler lambda, it limits it to run only one invocation at a time. In other words, we can only crawl data for one player at a time. So now we're down to 1 * 32 max concurrent requests to warmane.com
 
-### Purpose of the SQS queue
+### SQS queue
 So now that we're down to 32 max concurrent requests to warmane, we still have one more problem. If two people want to request data at the same time for different players, what do we tell one of the users? 
 
 * "Sorry error! max concurrency exceeded!"
@@ -51,3 +51,8 @@ So now that we're down to 32 max concurrent requests to warmane, we still have o
 The best answer is C. And ideally when they try again in a few minutes, there is almost no wait because we've already done the job. SQS is a way to solve this problem.
 
 If SQS is set as the trigger for a lambda, internally AWS will have lambda poll for jobs in the queue and execute them as they come in. If for some reason the lambda execution (crawler in this case) fails, it will put the job back on the queue to try again
+
+### Dynamo Crawls per player restriction
+Once all of the data has been collected, we store it in Dynamo in a more convenient format which also effectively caches it. When we serve data to the front end, this is where it comes from. Consider that players don't need accurate data down to the second. Up to the hour or even day is probably fine. We can pretty safely impose a **restriction of crawls per player per day** as well.
+
+Dynamo will save a metadata type field that describes the when the crawler last ran, and the current status of the crawl. We can use this to help us impose that restriction.
